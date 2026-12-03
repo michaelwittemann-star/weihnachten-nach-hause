@@ -13,8 +13,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Nach Hause" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <script type="module" crossorigin src="./assets/index-QDvyMuSI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DJSNwx4W.css">
+  <script type="module" crossorigin src="./assets/index-DIpmVtrd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cm_7VOVK.css">
 </head>
 <body>
   <header class="top">
@@ -22,6 +22,95 @@
   </header>
 
   <main>
+    <nav class="tabs" role="tablist" aria-label="Modus">
+      <button type="button" role="tab" id="tab-plan" aria-controls="view-plan" aria-selected="true">Reise planen</button>
+      <button type="button" role="tab" id="tab-live" aria-controls="view-live" aria-selected="false">Anschluss verpasst?</button>
+    </nav>
+
+    <div id="view-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <form id="live-form" class="card" autocomplete="off" novalidate>
+        <p class="intro muted">Du sitzt im Zug und schaffst den Anschluss nicht? Wähle deinen Zug – die App rechnet für jeden
+          kommenden Halt durch, wann du am Ziel wärst, wenn du dort aussteigst.</p>
+        <div class="live-grid">
+          <div class="field">
+            <label class="field-label" for="live-halt">Nächster Halt deines Zugs</label>
+            <div class="addr">
+              <input id="live-halt" name="halt" type="text" placeholder="z. B. Mannheim Hbf" />
+              <ul class="suggest" hidden></ul>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="live-nr">Zug <span class="opt-hint">(optional)</span></label>
+            <input id="live-nr" name="zugnr" type="text" placeholder="z. B. ICE 1010" />
+          </div>
+        </div>
+        <div id="live-trains" class="train-pick" hidden></div>
+        <div id="live-train" class="train-chosen" hidden></div>
+
+        <div class="field live-dest">
+          <label class="field-label" for="live-ziel">Ziel</label>
+          <div class="addr">
+            <input id="live-ziel" name="ziel" type="text" placeholder="Adresse oder Ort" />
+            <ul class="suggest" hidden></ul>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>Optionen</summary>
+          <div class="opts">
+            <label class="check"><input name="ldt" type="checkbox" /> nur Nahverkehr (Deutschlandticket)</label>
+            <label>Verspätung laut DB-App <input name="vs" type="number" min="0" max="600" step="1" /> min
+              <span id="live-efa-delay" class="muted small"></span></label>
+            <label>Zeit zum Aussteigen <input name="pu" type="number" min="0" max="20" step="1" value="2" /> min
+              <span class="muted small">(der Weg zum Anschlussgleis ist schon eingerechnet)</span></label>
+            <label>Ursprünglich geplanter Umstieg
+              <select name="plan"><option value="">–</option></select></label>
+          </div>
+        </details>
+
+        <details class="more pickup" id="live-pickup">
+          <summary>Abholung im Umkreis <span id="live-pickup-state" class="muted"></span></summary>
+          <div class="opts">
+            <label class="check"><input name="ab" type="checkbox" /> Abholung mit dem Auto einrechnen</label>
+            <label>Umkreis um das Ziel <input name="abr" type="number" min="1" max="60" step="1" value="30" /> km</label>
+            <p class="muted small">Zeigt zusätzlich, wann du am Ziel wärst, wenn dich jemand direkt an einem Halt deines Zugs
+              oder an einem Bahnhof in der Nähe des Ziels mit dem Auto abholt – und wann der Abholer losfahren muss.</p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="primary">Alternativen suchen</button>
+          <span id="live-form-msg" class="muted small" role="status"></span>
+        </div>
+      </form>
+
+      <section id="live-status" class="card" hidden>
+        <div class="progress"><div class="bar"></div></div>
+        <div class="status-row">
+          <span id="live-status-text"></span>
+          <button type="button" id="live-refresh">Aktualisieren</button>
+        </div>
+      </section>
+
+      <section id="live-out" class="card" hidden>
+        <div class="res-head"><h2>Alternativen</h2></div>
+        <div id="live-summary" class="summary"></div>
+        <h3 class="live-h">Aussteigen in …</h3>
+        <ol id="live-stops" class="results"></ol>
+        <p id="live-skipped" class="muted small" hidden></p>
+        <div id="live-stations-box" hidden>
+          <h3 class="live-h">Abholung an einem Bahnhof in der Nähe</h3>
+          <ol id="live-stations" class="results"></ol>
+        </div>
+        <p class="ticket-note small">
+          <b>Ticket:</b> Kommst du voraussichtlich mindestens 20 Minuten später als geplant am Ziel an, ist bei Spar- und
+          Super-Sparpreisen die Zugbindung aufgehoben – dann darfst du einen anderen Zug nehmen. Mit dem Deutschlandticket
+          gilt weiterhin nur der Nahverkehr (unter Optionen „nur Nahverkehr“ anhaken). Angaben ohne Gewähr.
+        </p>
+      </section>
+    </div>
+
+    <div id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
     <form id="form" class="card" autocomplete="off">
       <div class="sides">
         <fieldset class="side" data-side="from">
@@ -136,6 +225,7 @@
         <ol id="results" class="results"></ol>
       </div>
     </section>
+    </div>
   </main>
 
   <footer>
